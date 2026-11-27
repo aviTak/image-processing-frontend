@@ -1,0 +1,40 @@
+{
+  "name": "image-processing-frontend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "vitest run",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host",
+    "typecheck": "tsc --noEmit",
+    "gen:types": "node scripts/gen-types.mjs",
+    "start": "vite preview --host 0.0.0.0 --port ${PORT:-4173}"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aviTak/image-processing-frontend.git"
+  },
+  "keywords": [],
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/aviTak/image-processing-frontend/issues"
+  },
+  "homepage": "https://github.com/aviTak/image-processing-frontend#readme",
+  "dependencies": {
+    "@apollo/client": "^4.3.8",
+    "graphql": "^16.15.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "jsdom": "^31.0.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  }
+}
