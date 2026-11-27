@@ -20,18 +20,21 @@ export function Dropzone({ busy, remainingSlots, disabled, onFiles }: Props) {
     if (input.current) input.current.value = ''; // allow picking the same file again
   };
 
+  // Same rule as the button: no new batch while one is still being sent.
+  const locked = disabled || busy;
+
   const onDrop = (e: DragEvent) => {
     e.preventDefault();
     setDragging(false);
-    if (!disabled) handle(e.dataTransfer.files);
+    if (!locked) handle(e.dataTransfer.files);
   };
 
   return (
     <div
-      className={`dropzone${dragging ? ' is-dragging' : ''}${disabled ? ' is-disabled' : ''}`}
+      className={`dropzone${dragging ? ' is-dragging' : ''}${locked ? ' is-disabled' : ''}`}
       onDragOver={(e) => {
         e.preventDefault();
-        if (!disabled) setDragging(true);
+        if (!locked) setDragging(true);
       }}
       onDragLeave={() => setDragging(false)}
       onDrop={onDrop}

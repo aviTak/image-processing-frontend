@@ -70,7 +70,8 @@ h1, h2, p { margin: 0; }
 .btn--link:disabled { opacity: 0.45; cursor: not-allowed; text-decoration: none; }
 
 .dropzone { display: grid; justify-items: center; gap: 14px; padding: 28px 20px; border: 2px dashed var(--border); border-radius: var(--radius); background: var(--surface); text-align: center; transition: border-color 0.15s, background 0.15s; }
-.dropzone.is-dragging { border-color: var(--primary); background: #fff6f0; }
+/* Tinted from theme tokens so the text stays readable in both light and dark mode. */
+.dropzone.is-dragging { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 12%, var(--surface)); }
 .dropzone.is-disabled { opacity: 0.6; }
 .dropzone__text { display: grid; gap: 2px; font-size: 14px; }
 .dropzone__text span, .dropzone__slots { color: var(--muted); font-size: 13px; }
@@ -120,7 +121,7 @@ h1, h2, p { margin: 0; }
 .photo__overlay { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 6px; background: rgba(255, 255, 255, 0.35); font-size: 13px; font-weight: 600; color: #1b1b1f; }
 .photo__delete { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, 0.92); color: #333; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25); }
 .photo__delete:hover { background: #fff; color: var(--warn); }
-.photo__retry { position: absolute; left: 8px; bottom: 8px; display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border: 0; border-radius: 8px; background: rgba(255, 255, 255, 0.95); font-size: 13px; font-weight: 600; }
+.photo__retry { position: absolute; left: 8px; bottom: 8px; display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border: 0; border-radius: 8px; background: rgba(255, 255, 255, 0.95); color: #1b1b1f; font-size: 13px; font-weight: 600; }
 .photo__reasons { display: grid; gap: 2px; }
 
 .reason { position: relative; display: block; }
