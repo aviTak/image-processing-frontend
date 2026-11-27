@@ -44,13 +44,21 @@ export function useUploader({ remainingSlots, serverImages, refetch, notify }: O
     });
   }, []);
 
-  // Once the server has a thumbnail for an image, the instant local preview is no longer needed.
+  // When the server reaches a final status for an image:
+  //  - with a thumbnail, the instant local preview is no longer needed -> drop it (and free the blob URL);
+  //  - without one (rejected before decoding: bad format, too small, corrupt, ...) keep the local preview for
+  //    the card, but mark the item 'done' so the upload queue stops showing it as still in progress.
   useEffect(() => {
-    const done = locals.filter((l) => {
-      const image = l.imageId ? serverImages.find((i) => i.id === l.imageId) : undefined;
-      return image && image.thumbnailUrl && ['ACCEPTED', 'REJECTED', 'FAILED'].includes(image.status);
-    });
-    if (done.length) drop(done.map((l) => l.localId));
+    const dropIds: string[] = [];
+    const doneIds: string[] = [];
+    for (const l of locals) {
+      if (!l.imageId || l.phase === 'done') continue;
+      const image = serverImages.find((i) => i.id === l.imageId);
+      if (!image || !['ACCEPTED', 'REJECTED', 'FAILED'].includes(image.status)) continue;
+      (image.thumbnailUrl ? dropIds : doneIds).push(l.localId);
+    }
+    if (dropIds.length) drop(dropIds);
+    if (doneIds.length) setLocals((prev) => prev.map((l) => (doneIds.includes(l.localId) ? { ...l, phase: 'done' } : l)));
   }, [serverImages, locals, drop]);
 
   // Free every object URL on unmount.

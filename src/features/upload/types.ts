@@ -5,10 +5,12 @@ import type { RejectionReason } from '../../gql/schema-types.ts';
  * what the user sees *before* the server knows about the file (picking, validating, transferring).
  *  - uploading: validating / requesting tickets / sending bytes to storage
  *  - verifying: bytes are stored and the server has been told; the server status takes over
+ *  - done:      the server finished (accepted/rejected/failed) but we keep the local preview because the
+ *               server produced no thumbnail (e.g. rejected before decoding). Hidden from the upload queue.
  *  - rejected:  failed the client-side checks (never sent)
  *  - error:     the transfer itself failed
  */
-export type LocalPhase = 'uploading' | 'verifying' | 'rejected' | 'error';
+export type LocalPhase = 'uploading' | 'verifying' | 'done' | 'rejected' | 'error';
 
 export interface LocalItem {
   localId: string;

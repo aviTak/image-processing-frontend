@@ -3,7 +3,8 @@ import { CheckCircleIcon, ImageIcon, Spinner, XCircleIcon } from './icons.tsx';
 
 /** File-by-file transfer status shown under the dropzone while uploading. */
 export function UploadQueue({ items }: { items: LocalItem[] }) {
-  const visible = items.filter((i) => i.phase !== 'rejected');
+  // Client-rejected files have their own card, and 'done' ones already moved into a result section.
+  const visible = items.filter((i) => i.phase !== 'rejected' && i.phase !== 'done');
   if (visible.length === 0) return null;
   return (
     <div className="queue">

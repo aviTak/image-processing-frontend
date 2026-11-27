@@ -1,5 +1,5 @@
 import { useApolloClient } from '@apollo/client/react';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { errorMessage } from '../../apollo/client.ts';
 import { CREATE_PHOTO_SET } from '../../apollo/operations.ts';
 import { tokenStore } from '../../apollo/session.ts';
@@ -43,5 +43,6 @@ export function useSession() {
     return create();
   }, [create]);
 
-  return { state, reset };
+  // Stable identity: callers list this object in effect dependencies.
+  return useMemo(() => ({ state, reset }), [state, reset]);
 }
