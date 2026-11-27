@@ -1,7 +1,7 @@
 import { useApolloClient } from '@apollo/client/react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { errorCode, errorExtensions, errorMessage } from '../../apollo/client.ts';
-import { COMPLETE_UPLOAD, CREATE_UPLOADS, DELETE_IMAGE, RETRY_IMAGE, type ImageFields } from '../../apollo/operations.ts';
+import { CLEAR_PHOTO_SET, COMPLETE_UPLOAD, CREATE_UPLOADS, DELETE_IMAGE, RETRY_IMAGE, type ImageFields } from '../../apollo/operations.ts';
 import { declaredMime, isHeicFile, validateClientFile } from './clientValidation.ts';
 import { runWithConcurrency } from './concurrency.ts';
 import { uploadToStorage } from './storage.ts';
@@ -187,7 +187,19 @@ export function useUploader({ remainingSlots, serverImages, refetch, notify }: O
     [client, notify, refetch],
   );
 
+  /** "Start over": removes every photo of this set on the server and every local item here. */
+  const clearAll = useCallback(async () => {
+    try {
+      await client.mutate({ mutation: CLEAR_PHOTO_SET });
+      drop(localsRef.current.map((l) => l.localId));
+      notify('Started over. All photos were removed.', 'success');
+    } catch (err) {
+      notify(errorMessage(err), 'error');
+    }
+    await refetch();
+  }, [client, drop, notify, refetch]);
+
   const busy = useMemo(() => locals.some((l) => l.phase === 'uploading'), [locals]);
 
-  return { locals, addFiles, remove, retry, busy };
+  return { locals, addFiles, remove, retry, clearAll, busy };
 }

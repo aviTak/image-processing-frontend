@@ -65,6 +65,9 @@ h1, h2, p { margin: 0; }
 .btn--primary:hover:not(:disabled) { background: var(--primary-hover); }
 .btn--primary:disabled { opacity: 0.6; cursor: not-allowed; }
 .btn--ghost { background: transparent; border-color: var(--border); margin-left: auto; }
+.btn--link { justify-self: start; padding: 6px 4px; background: none; color: var(--muted); font-weight: 500; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+.btn--link:hover:not(:disabled) { color: var(--warn); }
+.btn--link:disabled { opacity: 0.45; cursor: not-allowed; text-decoration: none; }
 
 .dropzone { display: grid; justify-items: center; gap: 14px; padding: 28px 20px; border: 2px dashed var(--border); border-radius: var(--radius); background: var(--surface); text-align: center; transition: border-color 0.15s, background 0.15s; }
 .dropzone.is-dragging { border-color: var(--primary); background: #fff6f0; }

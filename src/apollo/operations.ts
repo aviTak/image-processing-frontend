@@ -89,6 +89,12 @@ export const DELETE_IMAGE: TypedDocumentNode<{ deleteImage: boolean }, { id: str
   }
 `;
 
+export const CLEAR_PHOTO_SET: TypedDocumentNode<{ clearPhotoSet: number }> = gql`
+  mutation ClearPhotoSet {
+    clearPhotoSet
+  }
+`;
+
 export const RETRY_IMAGE: TypedDocumentNode<{ retryImage: { id: string; status: ImageStatus } }, { id: string }> = gql`
   mutation RetryImage($id: ID!) {
     retryImage(id: $id) { id status }

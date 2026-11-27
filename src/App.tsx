@@ -9,7 +9,7 @@ import { Requirements } from './components/Requirements.tsx';
 import { Section } from './components/Section.tsx';
 import { Toasts } from './components/Toasts.tsx';
 import { UploadQueue } from './components/UploadQueue.tsx';
-import { CheckCircleIcon, PersonIcon, Spinner, XCircleIcon } from './components/icons.tsx';
+import { CheckCircleIcon, PersonIcon, RetryIcon, Spinner, XCircleIcon } from './components/icons.tsx';
 import { buildCards, splitCards } from './features/upload/cards.ts';
 import { useSession } from './features/upload/useSession.ts';
 import { useToasts } from './features/upload/useToasts.ts';
@@ -97,6 +97,16 @@ export default function App() {
           </div>
           <Dropzone busy={uploader.busy} remainingSlots={photoSet.remainingSlots} disabled={false} onFiles={(files) => void uploader.addFiles(files)} />
           <UploadQueue items={uploader.locals} />
+          <button
+            type="button"
+            className="btn btn--link"
+            disabled={uploader.busy || cards.length === 0}
+            onClick={() => {
+              if (window.confirm('Start over? This removes all your uploaded photos and frees every upload slot.')) void uploader.clearAll();
+            }}
+          >
+            <RetryIcon size={14} /> Start over
+          </button>
         </aside>
 
         <main className="layout__right">
