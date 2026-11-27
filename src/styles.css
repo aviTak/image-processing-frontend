@@ -97,7 +97,8 @@ h1, h2, p { margin: 0; }
 .progress__marker-label { position: absolute; top: -17px; left: 50%; transform: translateX(-50%); font-size: 11px; color: var(--muted); }
 .progress__hint { color: var(--muted); font-size: 13px; }
 
-.section { border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow); overflow: hidden; }
+/* No overflow:hidden here: it would clip the reason tooltips that extend past the card edge. */
+.section { border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow); }
 .section--good { background: var(--good-bg); border-color: transparent; }
 .section--warn { background: var(--warn-bg); border-color: transparent; }
 .section__header { display: flex; width: 100%; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 16px 18px; border: 0; background: none; text-align: left; }
@@ -124,7 +125,9 @@ h1, h2, p { margin: 0; }
 
 .reason { position: relative; display: block; }
 .reason__label { padding: 0; border: 0; background: none; text-align: left; font-size: 13px; color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
-.reason__tooltip { position: absolute; z-index: 5; bottom: calc(100% + 8px); left: 0; width: 220px; display: none; gap: 4px; padding: 10px 12px; border-radius: 10px; background: #1f1f24; color: #fff; font-size: 12.5px; line-height: 1.4; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3); }
+.reason__tooltip { position: absolute; z-index: 20; bottom: calc(100% + 8px); left: 0; width: 220px; display: none; gap: 4px; padding: 10px 12px; border-radius: 10px; background: #1f1f24; color: #fff; font-size: 12.5px; line-height: 1.4; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3); }
+/* Cards near the right edge open the tooltip towards the left so it stays on screen (set from PhotoCard). */
+.reason__tooltip.is-right { left: auto; right: 0; }
 .reason__tooltip strong { color: #ff8a8a; }
 .reason:hover .reason__tooltip, .reason:focus-within .reason__tooltip { display: grid; }
 

@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { PROBLEM_COPY, REASON_COPY, type ReasonCopy } from '../features/upload/reasons.ts';
 import type { Card } from '../features/upload/types.ts';
 import { ImageIcon, RetryIcon, Spinner, TrashIcon } from './icons.tsx';
@@ -9,13 +10,24 @@ interface Props {
 }
 
 /** Underlined reason label; the explanation appears on hover and on keyboard focus. */
+const TOOLTIP_WIDTH = 220;
+const VIEWPORT_MARGIN = 12;
+
 function ReasonLabel({ copy }: { copy: ReasonCopy }) {
+  const [alignRight, setAlignRight] = useState(false);
+
+  // Decide on hover/focus (not render) because it depends on where the label currently is on screen.
+  const place = (el: HTMLElement) => {
+    const { left } = el.getBoundingClientRect();
+    setAlignRight(left + TOOLTIP_WIDTH > window.innerWidth - VIEWPORT_MARGIN);
+  };
+
   return (
-    <span className="reason">
+    <span className="reason" onMouseEnter={(e) => place(e.currentTarget)} onFocus={(e) => place(e.currentTarget)}>
       <button type="button" className="reason__label">
         {copy.label}
       </button>
-      <span role="tooltip" className="reason__tooltip">
+      <span role="tooltip" className={`reason__tooltip${alignRight ? ' is-right' : ''}`}>
         <strong>Try again</strong>
         <span>{copy.description}</span>
       </span>
