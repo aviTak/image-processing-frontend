@@ -146,7 +146,11 @@ export function useUploader({ remainingSlots, serverImages, refetch, notify }: O
           patch(item.localId, { phase: 'verifying', progress: 1 });
           succeeded++;
         } catch (err) {
-          patch(item.localId, { phase: 'error', errorMessage: errorMessage(err) });
+          // A transfer that never completed must not keep eating one of the limited upload slots:
+          // free the server-side reservation (best effort; the reconciler purges it later anyway)
+          // and keep only a local "Upload failed" card the user can dismiss.
+          patch(item.localId, { phase: 'error', errorMessage: errorMessage(err), imageId: null });
+          client.mutate({ mutation: DELETE_IMAGE, variables: { id: tickets[i]!.imageId } }).catch(() => undefined);
         }
         await refetch();
       });
