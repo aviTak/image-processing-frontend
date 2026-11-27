@@ -2,6 +2,8 @@
 
 React 19 + TypeScript + Vite + Apollo Client 4. Talks to `image-processing-backend` (GraphQL).
 
+**Live demo:** https://photocheck.up.railway.app
+
 ## What it does
 
 - Pick or drag-and-drop photos. **Client-side checks before anything is sent:** extension, size, and the real
